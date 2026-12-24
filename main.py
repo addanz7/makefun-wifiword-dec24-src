@@ -10,7 +10,9 @@ LIMIT = 180
 
 def emit():
     assert ENTRY.strip()
-    assert "\n" not in ENTRY
+    assert len(WORD.split()) == 1 and WORD.isalpha(), "speed word must be exactly one alphabetic word"
+    assert ENTRY.count(" — ") == 1, "entry must join word and note with a single em dash"
+    assert "\n" not in ENTRY and "\r" not in ENTRY
     assert len(NOTE.split()) <= 8
     assert len(NOTE) <= 100
     assert len(ENTRY) + 1 <= LIMIT
